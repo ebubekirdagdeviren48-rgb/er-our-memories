@@ -14,7 +14,11 @@ body {
   margin: 0;
   min-width: 320px;
   color: var(--cream);
-  background: var(--night);
+  background:
+    radial-gradient(ellipse at 8% 24%, rgba(139, 55, 87, .18), transparent 34%),
+    radial-gradient(ellipse at 88% 72%, rgba(128, 77, 95, .15), transparent 38%),
+    var(--night);
+  background-attachment: fixed;
   font-family: "DM Sans", sans-serif;
   overflow-x: hidden;
 }
@@ -52,7 +56,8 @@ body {
   text-align: center;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 43%, rgba(123,88,52,.16), transparent 24%);
+  background: radial-gradient(circle at 50% 43%, rgba(166, 94, 105, .2), transparent 32%);
+  animation: romanticGlow 11s ease-in-out infinite alternate;
 }
 .hero::before, .hero::after {
   content: "";
@@ -126,14 +131,14 @@ body {
 .playlist li.active i { opacity: 1; }
 
 .gallery-section { padding-bottom: 160px; }
-.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 190px; grid-auto-flow: dense; gap: 14px; }
-.memory { position: relative; border: 0; padding: 0; overflow: hidden; background: #17121b; cursor: pointer; }
-.memory:nth-child(1), .memory:nth-child(5), .memory:nth-child(9) { grid-column: span 2; grid-row: span 2; }
-.memory:nth-child(4), .memory:nth-child(8) { grid-row: span 2; }
-.memory:nth-child(6), .memory:nth-child(11) { grid-column: span 2; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.memory { position: relative; aspect-ratio: 4 / 3; border: 0; padding: 0; overflow: hidden; background: #17121b; cursor: pointer; }
 .memory img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.15) saturate(.7) brightness(.72); transition: .5s; }
 .memory::after { content: attr(data-number); position: absolute; left: 12px; bottom: 10px; color: var(--gold-light); font: 600 12px "Cormorant Garamond"; }
 .memory:hover img { filter: none; transform: scale(1.05); }
+.memory-quote { aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 18px; border: 1px solid rgba(220,174,98,.24); background: radial-gradient(circle at 50% 25%, rgba(166,94,105,.24), transparent 58%), linear-gradient(145deg, #1a111c, #100c14); text-align: center; }
+.memory-quote span { color: var(--gold); font: 400 28px "Cormorant Garamond"; line-height: 1; }
+.memory-quote p { max-width: 240px; margin: 0; color: var(--gold-light); font: italic 500 clamp(17px, 2vw, 25px)/1.25 "Liberation Serif", Georgia, serif; }
 .memory-empty { background: radial-gradient(circle at 70% 20%, rgba(220,174,98,.12), transparent 25%), #151019; display: grid; place-content: center; color: #675d68; font: 500 12px "DM Sans"; }
 .memory-empty::before { content: "♡"; display: block; font: 400 34px "Cormorant Garamond"; color: rgba(220,174,98,.4); margin-bottom: 8px; }
 
@@ -168,13 +173,16 @@ dialog input { max-width: 220px; color: var(--muted); }
 
 .float-heart { position: fixed; z-index: 25; color: var(--gold-light); pointer-events: none; font-size: 22px; animation: floatHeart 1.3s ease-out forwards; }
 .damage { position: fixed; z-index: 25; color: #e58a7d; pointer-events: none; font: 700 16px "DM Sans"; animation: damage .7s ease-out forwards; }
+.hit-message { position: fixed; z-index: 25; max-width: 220px; padding: 9px 13px; border: 1px solid rgba(241,212,154,.35); border-radius: 18px 18px 18px 4px; background: rgba(31,20,31,.94); color: var(--gold-light); font: 600 15px "Liberation Serif", Georgia, serif; text-align: center; box-shadow: 0 8px 26px rgba(0,0,0,.4); pointer-events: none; animation: hitMessage 1.8s ease-out forwards; }
 
 @keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes romanticGlow { to { background-color: rgba(112, 55, 76, .12); } }
 @keyframes bob { 50% { transform: translateY(7px); } }
 @keyframes hit { 25% { transform: translateX(-7px) rotate(-5deg); } 75% { transform: translateX(7px) rotate(5deg); } }
 @keyframes wave { to { height: calc(var(--h) * .45); opacity: .9; } }
 @keyframes floatHeart { to { transform: translate(var(--dx), -180px) rotate(25deg) scale(.4); opacity: 0; } }
 @keyframes damage { to { transform: translateY(-55px); opacity: 0; } }
+@keyframes hitMessage { 20% { opacity: 1; transform: translateY(-5px); } 100% { opacity: 0; transform: translateY(-34px); } }
 
 .brand,
 .hero h1 span,
@@ -210,9 +218,7 @@ dialog input { max-width: 220px; color: var(--muted); }
   .wax { right: 28px; top: 42px; }
   .player { grid-template-columns: 1fr 105px; height: auto; }
   .wave { display: none; }
-  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; gap: 9px; }
-  .memory:nth-child(n) { grid-column: span 1; grid-row: span 1; }
-  .memory:nth-child(1), .memory:nth-child(4n) { grid-column: span 2; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .side-character.left { left: 12px; }
   .side-character.right { right: 12px; }
   .portrait { width: 68px; height: 68px; }

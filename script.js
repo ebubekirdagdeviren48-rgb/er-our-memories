@@ -63,7 +63,7 @@ function selectTrack(index, autoplay = false) {
   titles.forEach(t => t.classList.remove("active"));
   item.classList.add("active");
   nowTitle.textContent = item.dataset.title;
-  document.getElementById("coverText").textContent = item.dataset.title.split(" ").map(w => w[0]).join("").slice(0, 2).toUpper();
+  document.getElementById("coverText").textContent = item.dataset.title.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
   audio.pause();
   audio.src = item.dataset.src;
   audio.load();
@@ -112,6 +112,12 @@ const gallerySize = 12;
 const defaultMemories = [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 15].map(number =>
   `assets/memories/memory-${String(number).padStart(2, "0")}.jpeg`
 );
+const galleryPhotoTiles = [];
+const galleryQuotes = [
+  "Sen gülünce, gece bile aydınlanıyor.",
+  "En sevdiğim yer: yanın.",
+  "Her anımın en güzel tarafı, sen."
+];
 for (let i = 1; i <= gallerySize; i++) {
   const memory = document.createElement("button");
   memory.className = "memory memory-empty";
@@ -119,10 +125,23 @@ for (let i = 1; i <= gallerySize; i++) {
   memory.setAttribute("aria-label", `${i}. anı fotoğrafı`);
   memory.addEventListener("click", () => document.getElementById("galleryUpload").click());
   gallery.appendChild(memory);
+  galleryPhotoTiles.push(memory);
+
+  if (i % 3 === 0 && i < gallerySize) {
+    const quote = document.createElement("div");
+    const heart = document.createElement("span");
+    const text = document.createElement("p");
+    quote.className = "memory-quote";
+    heart.setAttribute("aria-hidden", "true");
+    heart.textContent = "♡";
+    text.textContent = galleryQuotes[i / 3 - 1];
+    quote.append(heart, text);
+    gallery.appendChild(quote);
+  }
 }
 
 defaultMemories.forEach((src, i) => {
-  const memory = gallery.children[i];
+  const memory = galleryPhotoTiles[i];
   memory.classList.remove("memory-empty");
   const img = document.createElement("img");
   img.src = src;
@@ -163,7 +182,7 @@ document.getElementById("meUpload").addEventListener("change", event => setImage
 document.getElementById("galleryUpload").addEventListener("change", event => {
   [...event.target.files].slice(0, gallerySize).forEach((file, index) => {
     if (file.type.startsWith("video/")) {
-      const memory = gallery.children[index];
+      const memory = galleryPhotoTiles[index];
       memory.classList.remove("memory-empty");
       memory.querySelector("img")?.remove();
       let video = memory.querySelector("video");
@@ -180,7 +199,7 @@ document.getElementById("galleryUpload").addEventListener("change", event => {
     }
     const reader = new FileReader();
     reader.onload = () => {
-      const memory = gallery.children[index];
+      const memory = galleryPhotoTiles[index];
       memory.classList.remove("memory-empty");
       let img = memory.querySelector("img");
       if (!img) { img = document.createElement("img"); memory.appendChild(img); }
@@ -194,7 +213,7 @@ document.getElementById("galleryUpload").addEventListener("change", event => {
 for (let i = 0; i < gallerySize; i++) {
   const saved = localStorage.getItem(`memory-${i}`);
   if (saved) {
-    const memory = gallery.children[i];
+    const memory = galleryPhotoTiles[i];
     let img = memory.querySelector("img");
     if (!img) {
       img = document.createElement("img");
@@ -210,7 +229,41 @@ document.getElementById("letter").addEventListener("input", event => localStorag
 // Character interactions
 let hp = 9;
 const character = document.getElementById("character");
+const hitMessages = [
+  "Ah kalbim, nazik ol! 💛",
+  "Bir öpücükle geçer mi? 😘",
+  "Kalbim sana emanet 💕",
+  "Vurmak yok, sarılmak var! 🤍",
+  "Canım acıdı ama sana kıyamam ✨",
+  "Barışmak için bir kalp alabilir miyim? 💌"
+];
+let hitCount = 0;
+let hitAudioContext;
+
+function playHitSound() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+
+  hitAudioContext ||= new AudioContextClass();
+  if (hitAudioContext.state === "suspended") hitAudioContext.resume();
+
+  const now = hitAudioContext.currentTime;
+  const tone = hitAudioContext.createOscillator();
+  const volume = hitAudioContext.createGain();
+  tone.type = "sine";
+  tone.frequency.setValueAtTime(330, now);
+  tone.frequency.exponentialRampToValueAtTime(145, now + .16);
+  volume.gain.setValueAtTime(.0001, now);
+  volume.gain.exponentialRampToValueAtTime(.075, now + .015);
+  volume.gain.exponentialRampToValueAtTime(.0001, now + .2);
+  tone.connect(volume);
+  volume.connect(hitAudioContext.destination);
+  tone.start(now);
+  tone.stop(now + .21);
+}
+
 character.addEventListener("click", () => {
+  playHitSound();
   character.classList.remove("hit");
   void character.offsetWidth;
   character.classList.add("hit");
@@ -229,6 +282,16 @@ character.addEventListener("click", () => {
   damage.style.top = `${rect.top + 10}px`;
   document.body.appendChild(damage);
   setTimeout(() => damage.remove(), 700);
+
+  const message = document.createElement("span");
+  message.className = "hit-message";
+  message.setAttribute("aria-live", "polite");
+  message.textContent = hitMessages[hitCount % hitMessages.length];
+  hitCount += 1;
+  message.style.left = `${Math.max(12, Math.min(rect.left - 132, innerWidth - 232))}px`;
+  message.style.top = `${Math.max(12, rect.top - 48)}px`;
+  document.body.appendChild(message);
+  setTimeout(() => message.remove(), 1800);
 });
 
 document.getElementById("couple").addEventListener("click", event => {

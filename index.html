@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09070d">
+  <title>E & R — Sonsuzluğa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="topbar">
+    <a class="brand" href="#ana-sayfa"><span>E</span><i>&</i><span>R</span></a>
+    <div class="navlinks">
+      <a href="#sayac">Sayac</a>
+      <a href="#mektup">Mektup</a>
+      <a href="#muzik">Muzik</a>
+      <a href="#galeri">Anilar</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="ana-sayfa">
+      <div class="orbit" aria-hidden="true"><span></span><b></b></div>
+      <p class="eyebrow">28 AĞUSTOS 2026 · 01:30</p>
+      <h1><span>Bizim</span><em>küçük sonsuzumuz</em></h1>
+      <p class="hero-copy">Her saniye, seni daha çok sevebileceğim bir hikâyenin parçası.</p>
+      <a class="down" href="#sayac" aria-label="Sayaca git">↓</a>
+    </section>
+
+    <section class="counter-section" id="sayac">
+      <header class="section-heading">
+        <p>Beraber geçirdiğimiz</p>
+        <h2>Her saniye değerli</h2>
+      </header>
+      <div class="counter" aria-live="polite">
+        <div><strong id="days">000</strong><span>Gün</span></div>
+        <div><strong id="hours">00</strong><span>Saat</span></div>
+        <div><strong id="minutes">00</strong><span>Dakika</span></div>
+        <div><strong id="seconds">00</strong><span>Saniye</span></div>
+      </div>
+    </section>
+
+    <section class="letter-section" id="mektup">
+      <div class="letter-card">
+        <span class="wax">E&R</span>
+        <p class="letter-kicker">Sana bir mektup</p>
+        <h2>Rabiam,</h2>
+        <div class="letter-body" contenteditable="true" spellcheck="false" id="letter">
+          <p>Bu satırlar, her seferinde seni düşündüğümde yeniden yazılmak istenen bir hikâyeden.</p>
+          <p>28 Ağustos 2026 gecesi başlayan yolculuğumuzda, seninle olan her anın bir hatıra, her gülüşün bir yıldız, her “iyi geceler”in ise içime bırakılan en sıcak ışık oldu.</p>
+          <p>Yanında olduğum sürece zamanın en güzel hâli, sevgimle sana olan yolculuğumun en güzel manzara parçası.</p>
+        </div>
+        <p class="signature">— R</p>
+      </div>
+    </section>
+
+    <section class="music-section" id="muzik">
+      <header class="section-heading">
+        <p>Bizim sesimize yakın</p>
+        <h2>Birlikte dinlediğimiz 5 şarkı</h2>
+      </header>
+      <div class="player">
+        <div class="now-playing">
+          <button class="cover" id="mainPlay" aria-label="Oynat">
+            <span id="coverText">ST</span>
+            <i>▶</i>
+          </button>
+          <div>
+            <span>Şimdi çalıyor</span>
+            <h3 id="nowTitle">Seni Terk Edeceğim</h3>
+          </div>
+        </div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <button class="upload" id="uploadMusic" title="Bu şarkıya müzik dosyası ekle">+ Dosya ekle</button>
+        <input type="file" id="audioFile" accept="audio/*" hidden>
+        <audio id="audio"></audio>
+      </div>
+      <ol class="playlist">
+        <li class="active" data-title="Seni Terk Edeceğim" data-src="assets/music/seni-terk-edecegim.mp3"><b>01</b><span>Seni Terk Edeceğim</span><i>♫</i></li>
+        <li data-title="Aşkım Bahardı" data-src="assets/music/askim-bahardi.mp3"><b>02</b><span>Aşkım Bahardı</span><i>♫</i></li>
+        <li data-title="Sıcak Şarap" data-src="assets/music/sicak-sarap.mp3"><b>03</b><span>Sıcak Şarap</span><i>♫</i></li>
+        <li data-title="Dam Üstüne Çul Serer" data-src="assets/music/dam-ustune-cul-serer.mp3"><b>04</b><span>Dam Üstüne Çul Serer</span><i>♫</i></li>
+        <li data-title="Lilidu" data-src="assets/music/lilidu.mp3"><b>05</b><span>Lilidu</span><i>♫</i></li>
+      </ol>
+    </section>
+
+    <section class="gallery-section" id="galeri">
+      <header class="section-heading">
+        <p>Biraz sen, biraz biz</p>
+        <h2>Anılarımızın galerisi</h2>
+      </header>
+      <div class="gallery" id="gallery">
+        <!-- 12 memories: replacing each one with a photo is supported -->
+      </div>
+    </section>
+  </main>
+
+  <aside class="side-character left">
+    <button class="portrait me" id="character" aria-label="Senin fotoğrafına dokun">
+      <span class="avatar">E</span>
+      <span class="hp"><i id="hpBar"></i></span>
+    </button>
+    <span class="side-label">Vur bakalım</span>
+  </aside>
+
+  <aside class="side-character right">
+    <button class="portrait us" id="couple" aria-label="Bizim fotoğrafımıza dokun">
+      <span class="avatar">E<span>&</span>R</span>
+    </button>
+    <span class="side-label">Bize kalp bırak</span>
+  </aside>
+
+  <button class="customize" id="customize" aria-label="Galeriyi kişiselleştir">✦</button>
+
+  <dialog id="customDialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <div><p>Kişiselleştir</p><h2>Fotoğraflarımız</h2></div>
+        <button value="close" aria-label="Kapat">×</button>
+      </div>
+      <label>İki kişilik fotoğraf <input type="file" accept="image/*" id="coupleUpload"></label>
+      <label>Senin fotoğrafın <input type="file" accept="image/*" id="meUpload"></label>
+      <label>Galeri fotoğrafı veya videosu <input type="file" accept="image/*,video/*" id="galleryUpload" multiple></label>
+      <button class="done" value="close">Kaydet ve kapat</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
